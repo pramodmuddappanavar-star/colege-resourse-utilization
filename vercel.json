@@ -1,6 +1,6 @@
 {
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build",
+  "buildCommand": "if [ ! -x node_modules/.bin/tsc ] || [ ! -x node_modules/.bin/vite ]; then npm ci --include=dev; fi && npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
